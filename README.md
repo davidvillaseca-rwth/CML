@@ -19,7 +19,7 @@ gives the disease phase or treatment:
 | `Imatinib` | patient treated with Imatinib |
 | `CD34+` | not in the assignment's legend; probably CD34+ progenitor cells |
 
-The values look like log-ratios against a reference sample and are capped at -2 and 2.
+The values are log10 ratios against a reference sample, capped at -2 and 2 (a 100-fold change).
 
 ## Repository layout
 
@@ -67,7 +67,7 @@ code cell of each notebook.
 - AP and AP_cyto showed no detectable difference, so they're merged into one AP group (17 patients).
 - Every gene is tested with Welch's t-test for CP vs AP, AP vs BC and CP vs BC. We compare Bonferroni and
   Benjamini-Hochberg corrections. The gene lists used from then on are the genes that pass **Bonferroni** and change by at
-  least 0.3 in mean log-ratio.
+  least 0.3 in log10 fold change (about two-fold).
 - CP samples have a much smaller spread than all other groups (probably a CP-like array reference). That makes almost
   any shift look significant against CP, which is why the effect cutoff is needed.
 - Co-regulation: correlations between the significant genes after removing the phase effect (partial correlation),
@@ -103,6 +103,6 @@ genes. Two patients (IDs 50 and 11) look like BC in every analysis even though t
 
 ## Limitations
 
-- The log base of the values and the array reference aren't stated in the data description.
+- The array reference sample isn't stated in the data description.
 - Small groups: 17 AP patients, 4 BC_rem, 6 CD34+.
 - No follow-up or response data, so "risk" here means similarity to a phase, not a measured risk of progression.
